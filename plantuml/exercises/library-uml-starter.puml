@@ -20,6 +20,8 @@ abstract class Item {
   - title : String
   - catalogueNumber : String
   - format : Format
+  + getTitle() : String
+  + getCatalogueNumber() : String
 }
 enum Format {
   BOOK
