@@ -42,9 +42,10 @@ yourself; a few are design exercises with no automated test — the ones with
 starter files are listed here too. Chapters also contain smaller written
 exercises inline.
 
-The [written design answers](design-answers.md) include the vehicle and library
-class diagrams and use the library example to work through the architecture
-review questions.
+The [exercise notes](exercise-notes.md) give a worked example or boundary case
+for each numbered exercise. The [written design answers](design-answers.md)
+cover the vehicle and library diagrams, the room-booking use case, and the
+architecture and design-pattern questions.
 
 | Exercise | Chapter | Topic | Checked by |
 |----------|---------|-------|------------|

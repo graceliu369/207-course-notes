@@ -98,3 +98,33 @@ I placed the current loan on the item because a hold concerns one identifiable c
 The rule “a member may place a hold only while a copy is on loan” is a high-level policy. In the library design, `LendingItem.placeHold` enforces it by checking the current loan before adding to the queue. A unit test can construct a lending item and exercise this rule directly.
 
 A Swing listener that reads a catalogue number from a text field handles a low-level detail. A command-line version would get the number from a different place. Both can send the same request to the library, so changing the input mechanism leaves the borrowing rules and their tests intact.
+
+Layers also let an implementation change behind a stable interface. An application can read a file through the operating system across different storage devices. In the same way, the library's borrowing policy can be tested with an in-memory catalogue and used with a database in production.
+
+## Chapter 11 · Following a hold through Clean Architecture
+
+1. The controller puts the member and catalogue numbers into input data and calls the place-hold input boundary. Its `execute` method can return `void` because the result reaches the view through the presenter.
+2. The interactor uses a catalogue gateway to load the member and item. After the lending item accepts the hold, the interactor saves the updated queue through the gateway. If the item rejects the hold, the interactor skips the save.
+3. The interactor sends the outcome through its output boundary. The presenter translates it into a confirmation or an explanation for the view model.
+
+The use-case layer owns the gateway and output interfaces. At startup, the main component passes a database gateway and a presenter to the interactor, then passes the interactor to the controller. To test a rejected hold, a test can pass an in-memory gateway and a recording presenter and check that the queue stays empty and that the presenter receives the rejection.
+
+| SOLID principle | Where it appears in the hold use case |
+| --- | --- |
+| Single responsibility | The presenter can change the wording of a rejection while the interactor keeps the same eligibility decision. |
+| Open/closed | A command-line presenter can implement the output boundary without editing the interactor. |
+| Liskov substitution | An in-memory gateway must honour the same lookup and save contracts as the database gateway, including what happens when a copy is missing. |
+| Interface segregation | A hold request needs lookup and queue updates. Import and reporting operations can stay off its gateway interface. |
+| Dependency inversion | The interactor depends on a gateway declared by the use case. The database adapter implements that gateway. |
+
+## Chapter 12 · Deriving the patterns from design principles
+
+| Pattern | Design pressure and consequence |
+| --- | --- |
+| Simple factory | Several callers need the same construction decision. Giving it to one factory keeps changes to that decision in one place (single responsibility). The factory itself may still change when a product is added. |
+| Abstract factory | A client needs a compatible family of products. Depending on a factory interface lets another family supply those products while preserving the client code (dependency inversion and open/closed). |
+| Builder | A complex object has several construction steps. A builder owns the unfinished state and hands the caller a completed object, separating assembly from the product's behaviour (single responsibility). |
+| Strategy | A navigator should accept a new routing algorithm without another conditional. Depending on a directions interface lets each algorithm change independently (open/closed). |
+| Observer | A view model may acquire another subscriber. Publishing through a listener interface allows that subscriber to join without adding a view-specific call to the model (dependency inversion). |
+| Façade | A caller needs a small set of operations from a larger subsystem. A façade gives it a focused interface and keeps knowledge of the internal collaborators in one place (interface segregation). |
+| Adapter | A legacy class offers the right behaviour under a different interface. An adapter translates the caller's request and must preserve the target interface's contract so it can substitute for another implementation (Liskov substitution). |
