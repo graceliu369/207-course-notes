@@ -1,4 +1,6 @@
 import java.awt.FlowLayout;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -9,12 +11,9 @@ import javax.swing.SwingUtilities;
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
  *
- * Press ▶ on {@code main} to open the window. Right now every component is
- * crammed into a single row. Rearrange the components in {@link #buildForm()} —
- * using nested panels and layout managers (see 4.2) — so the window matches the
- * target screenshot in the notes: the two labelled text fields stacked
- * vertically, with the "Submit" and "Cancel" buttons centred in a row beneath
- * them.
+ * Press ▶ on {@code main} to open the window. The nested panels in
+ * {@link #buildForm()} stack two labelled text fields above a centred row
+ * containing the "Submit" and "Cancel" buttons, as shown in the notes.
  *
  * There is no automated test for this exercise: you check it by running it and
  * comparing with the picture. See "4.5 Testing UI code" for why UI layout is
@@ -26,19 +25,30 @@ import javax.swing.SwingUtilities;
 public class RegistrationForm {
 
   /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
+   * Builds a form with two name fields and a row of buttons below them.
    *
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    FlowLayout centeredRow = new FlowLayout(FlowLayout.CENTER, 6, 1);
+    JPanel firstName = new JPanel(centeredRow);
+    firstName.add(new JLabel("First name:"));
+    firstName.add(new JTextField(12));
+
+    JPanel lastName = new JPanel(centeredRow);
+    lastName.add(new JLabel("Last name:"));
+    lastName.add(new JTextField(12));
+
+    JPanel buttons = new JPanel(centeredRow);
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+
+    JPanel panel = new JPanel();
+    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+    panel.setBorder(BorderFactory.createEmptyBorder(12, 15, 12, 15));
+    panel.add(firstName);
+    panel.add(lastName);
+    panel.add(buttons);
     return panel;
   }
 
