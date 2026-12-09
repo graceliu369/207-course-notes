@@ -183,11 +183,12 @@ public class NumberTriangle {
   /**
    * Loads the example triangle and prints its root value.
    *
-   * @param args unused
+   * @param args optional path to a triangle file, defaulting to input_tree.txt
    * @throws IOException if the file cannot be read
    */
   public static void main(String[] args) throws IOException {
-    NumberTriangle mt = NumberTriangle.loadTriangle("input_tree.txt");
+    String file = args.length == 0 ? "input_tree.txt" : args[0];
+    NumberTriangle mt = NumberTriangle.loadTriangle(file);
     System.out.println("Root of the triangle: " + mt.getRoot());
   }
 }
