@@ -92,3 +92,9 @@ I placed the current loan on the item because a hold concerns one identifiable c
 - **Private fields and responsibility.** With a private fee balance, a member can centralize balance changes in its own methods. Encapsulation makes that responsibility easier to maintain. A class with only private fields can still have several unrelated reasons to change.
 - **Interface references and dependency inversion.** A manager that accepts `IWorker` calls the operation it needs. A new worker implementation can be selected by the caller without editing the manager.
 - **Diagnosing the report class.** Generating report content, writing a file and sending email have three independent reasons to change. Keep content generation on `Report`. Give `ReportFileWriter` and `ReportEmailer` responsibility for their respective destinations. A change to mail delivery can then leave the report's format and its file output alone.
+
+## Chapter 10 · Where the hold rule belongs
+
+The rule “a member may place a hold only while a copy is on loan” is a high-level policy. In the library design, `LendingItem.placeHold` enforces it by checking the current loan before adding to the queue. A unit test can construct a lending item and exercise this rule directly.
+
+A Swing listener that reads a catalogue number from a text field handles a low-level detail. A command-line version would get the number from a different place. Both can send the same request to the library, so changing the input mechanism leaves the borrowing rules and their tests intact.

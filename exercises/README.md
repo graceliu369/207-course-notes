@@ -42,8 +42,9 @@ yourself; a few are design exercises with no automated test — the ones with
 starter files are listed here too. Chapters also contain smaller written
 exercises inline.
 
-The [written answers for Chapters 3, 8 and 9](design-answers.md) include links
-to the completed vehicle and library class diagrams.
+The [written design answers](design-answers.md) include the vehicle and library
+class diagrams and use the library example to work through the architecture
+review questions.
 
 | Exercise | Chapter | Topic | Checked by |
 |----------|---------|-------|------------|
