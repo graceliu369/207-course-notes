@@ -57,9 +57,11 @@ The [library diagram](../plantuml/exercises/library-uml-starter.puml) uses inher
 
 ### 2. Trace a hold request
 
-1. The signed-in member identifies the item by catalogue number. `Library.findItem` looks it up in the catalogue.
-2. The member requests a hold on the returned lending item. Its `placeHold` operation checks `isOnLoan`, which reads the item's current loan. If there is no loan, the request ends without changing the queue.
-3. With a loan present, the item creates a `Hold` for the requesting member, appends it to its queue, and returns the hold as confirmation. The borrower and the existing loan remain unchanged.
+1. The signed-in member supplies a catalogue number. `Library.findItem` returns the catalogue entry. A reference-only entry has no `Borrowable` interface, so the member can request a hold only on a lending item.
+2. The member requests `placeHold(member)` on that item. The item checks its current loan through `isOnLoan()`. If it has no current loan, the request ends without adding a hold.
+3. With a loan present, the item creates a `Hold` linked to the requesting member, appends it to the ordered queue, and returns the hold as confirmation.
+
+For example, suppose Jo has the DVD on loan and Sam already has a hold. After Lee places a hold, the queue lists Sam first and Lee second. Jo is still the borrower and has the same due date.
 
 I placed the current loan on the item because a hold concerns one identifiable copy. Both borrowing and placing a hold then consult the same record. A library-wide registry keyed by catalogue number would make an overdue-loan search easier, but every hold request would need a lookup in that registry. Storing an independent on-loan flag in both places would allow the two answers to diverge after a return.
 
