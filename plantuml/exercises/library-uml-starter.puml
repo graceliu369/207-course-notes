@@ -22,12 +22,17 @@ abstract class Item {
   - format : Format
   + getTitle() : String
   + getCatalogueNumber() : String
+  # getFormat() : Format
 }
 enum Format {
   BOOK
   DVD
   + loanDays() : int
 }
+note right of Format
+  loanDays() returns 21 for BOOK
+  and 7 for DVD.
+end note
 interface Borrowable {
   + borrow(member : Member, today : LocalDate) : Loan
   + placeHold(member : Member) : Hold

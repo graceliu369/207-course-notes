@@ -48,7 +48,7 @@ Each concrete account passes the starting balance to its superclass. Only a savi
 | Action in the specification | Responsible object and collaborators |
 | --- | --- |
 | Log in with a member number | `Library.logIn` looks up the member number and identifies the acting `Member`. |
-| Borrow an item | The member requests a loan from a `Borrowable`. A `LendingItem` checks that it is available, obtains the term from its format, creates the dated `Loan` for that member and records it as current. A `ReferenceItem` has no borrowing operation. |
+| Borrow an item | A `LendingItem` checks availability, gets the period from `getFormat().loanDays()`, and creates the member's `Loan` with due date `today.plusDays(period)`. It records that loan as current. A `ReferenceItem` exposes no borrowing operation. |
 | Place a hold | The lending item checks that it has a current loan, creates a `Hold` for the requesting member and appends it to its hold queue. |
 | Add an item | A `Librarian` passes the item to `Library.addItem`. The library reads `item.getCatalogueNumber()` and inserts the item only if that number is available. |
 | Waive a late fee | A `Librarian` authorizes the waiver. The target `Member` clears its own balance. |
