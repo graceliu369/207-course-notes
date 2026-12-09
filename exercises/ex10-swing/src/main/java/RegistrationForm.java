@@ -30,26 +30,27 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    FlowLayout centeredRow = new FlowLayout(FlowLayout.CENTER, 6, 1);
-    JPanel firstName = new JPanel(centeredRow);
-    firstName.add(new JLabel("First name:"));
-    firstName.add(new JTextField(12));
-
-    JPanel lastName = new JPanel(centeredRow);
-    lastName.add(new JLabel("Last name:"));
-    lastName.add(new JTextField(12));
-
-    JPanel buttons = new JPanel(centeredRow);
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 1));
     buttons.add(new JButton("Submit"));
     buttons.add(new JButton("Cancel"));
 
     JPanel panel = new JPanel();
     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
     panel.setBorder(BorderFactory.createEmptyBorder(12, 15, 12, 15));
-    panel.add(firstName);
-    panel.add(lastName);
+    panel.add(nameRow("First name:"));
+    panel.add(nameRow("Last name:"));
     panel.add(buttons);
     return panel;
+  }
+
+  private static JPanel nameRow(String labelText) {
+    JTextField field = new JTextField(12);
+    JLabel label = new JLabel(labelText);
+    label.setLabelFor(field);
+    JPanel row = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 1));
+    row.add(label);
+    row.add(field);
+    return row;
   }
 
   /** Shows the form in a window so you can compare it with the target picture. */
